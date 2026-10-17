@@ -1,0 +1,333 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   TOKENS DE COR — troque aqui para mudar o tema inteiro
+   Accent neon: ciano (--primary) + violeta (--accent)
+   ============================================================ */
+:root {
+  --background: #050505;
+  --foreground: #f4f4f5;
+
+  --card: #0a0a0b;
+  --card-foreground: #f4f4f5;
+
+  --popover: #0a0a0b;
+  --popover-foreground: #f4f4f5;
+
+  --primary: #22d3ee;
+  --primary-foreground: #062a2e;
+
+  --secondary: #161618;
+  --secondary-foreground: #f4f4f5;
+
+  --muted: #141417;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #8b5cf6;
+  --accent-foreground: #ede9fe;
+
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 12%);
+  --ring: #22d3ee;
+
+  --chart-1: #22d3ee;
+  --chart-2: #8b5cf6;
+  --chart-3: #38bdf8;
+  --chart-4: #a78bfa;
+  --chart-5: #67e8f9;
+
+  --radius: 0.75rem;
+
+  /* Glow (drop-shadow das sombras neon) */
+  --glow: rgb(34 211 238 / 35%);
+  --glow-strong: rgb(34 211 238 / 55%);
+  --glow-violet: rgb(139 92 246 / 40%);
+
+  /* Tipografia */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@theme {
+  /* Animações customizadas */
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 36s linear infinite;
+  --animate-drift-1: drift-1 24s ease-in-out infinite;
+  --animate-drift-2: drift-2 30s ease-in-out infinite;
+  --animate-drift-3: drift-3 26s ease-in-out infinite;
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-float-y: float-y 5s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes drift-1 {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(70px, -50px, 0) scale(1.15);
+    }
+    66% {
+      transform: translate3d(-50px, 40px, 0) scale(0.95);
+    }
+  }
+  @keyframes drift-2 {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    40% {
+      transform: translate3d(-80px, 60px, 0) scale(1.2);
+    }
+    70% {
+      transform: translate3d(40px, -30px, 0) scale(0.9);
+    }
+  }
+  @keyframes drift-3 {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(60px, 80px, 0) scale(1.1);
+    }
+  }
+  @keyframes caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(34 211 238 / 30%);
+    color: #f4f4f5;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 8px;
+    border: 2px solid #050505;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+/* ============================================================
+   UTILITÁRIOS DA ESTÉTICA
+   ============================================================ */
+
+/* Título com gradiente animado */
+.text-gradient {
+  background-image: linear-gradient(
+    110deg,
+    #fafafa 15%,
+    #22d3ee 42%,
+    #8b5cf6 62%,
+    #fafafa 85%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-x 9s ease-in-out infinite;
+}
+
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Grid de fundo + máscara radial */
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(255 255 255 / 4%) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.mask-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 30%,
+    black 35%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 30%,
+    black 35%,
+    transparent 78%
+  );
+}
+
+/* Orbs de luz (blur drifting) */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Shimmer em botões */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgb(255 255 255 / 30%) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+}
+.btn-shine:hover::after {
+  transform: translateX(130%);
+}
+
+/* Scanline HUD sutil (opcional) */
+.hud-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(34 211 238 / 60%),
+    transparent
+  );
+}
+
+/* Noise / grain sobre tudo */
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Cursor customizado — só é ativado via JS no desktop */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+html.custom-cursor input,
+html.custom-cursor textarea {
+  cursor: text;
+}
+
+/* Acessibilidade: desliga animações pesadas */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .text-gradient {
+    background-image: linear-gradient(110deg, #22d3ee, #8b5cf6);
+    background-size: 100% 100%;
+  }
+}
