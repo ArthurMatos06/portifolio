@@ -311,6 +311,10 @@ html.custom-cursor,
 html.custom-cursor * {
   cursor: none !important;
 }
+html.custom-cursor input,
+html.custom-cursor textarea {
+  cursor: text;
+}
 
 /* Acessibilidade: desliga animações pesadas */
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,7 @@ import { Background } from '@/components/Background'
 import { CustomCursor } from '@/components/CustomCursor'
 import { LenisProvider } from '@/components/LenisProvider'
 import { ScrollProgress } from '@/components/ScrollProgress'
+import { Spotlight } from '@/components/Spotlight'
 import { About } from '@/components/sections/About'
 import { Contact } from '@/components/sections/Contact'
 import { Footer } from '@/components/sections/Footer'
@@ -15,6 +16,7 @@ function App() {
     <LenisProvider>
       <CustomCursor />
       <Background />
+      <Spotlight />
       <ScrollProgress />
       <Navbar />
       <main className="relative z-10">
