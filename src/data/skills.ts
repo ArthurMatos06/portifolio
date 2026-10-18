@@ -5,12 +5,15 @@
 import {
   SiCss,
   SiDocker,
+  SiExpress,
   SiFastapi,
+  SiFastify,
   SiFigma,
   SiGit,
   SiGithub,
   SiHtml5,
   SiJavascript,
+  SiMysql,
   SiNextdotjs,
   SiNodedotjs,
   SiPostgresql,
@@ -20,6 +23,7 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiVite,
+  SiZod,
 } from 'react-icons/si'
 import type { IconType } from 'react-icons'
 
@@ -38,6 +42,9 @@ export const frontendSkills: Skill[] = [
 
 export const backendSkills: Skill[] = [
   { name: 'Node.js', icon: SiNodedotjs },
+  { name: 'Fastify', icon: SiFastify },
+  { name: 'Express', icon: SiExpress },
+  { name: 'SQL', icon: SiMysql },
   { name: 'Python', icon: SiPython },
   { name: 'FastAPI', icon: SiFastapi },
   { name: 'PostgreSQL', icon: SiPostgresql },
@@ -48,6 +55,7 @@ export const toolSkills: Skill[] = [
   { name: 'Git', icon: SiGit },
   { name: 'GitHub', icon: SiGithub },
   { name: 'Docker', icon: SiDocker },
+  { name: 'Zod', icon: SiZod },
   { name: 'Figma', icon: SiFigma },
 ]
 
