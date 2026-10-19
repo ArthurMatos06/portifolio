@@ -59,6 +59,7 @@ export function About() {
                   src={profile.avatar}
                   alt={profile.name}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full rounded-2xl object-cover"
                 />
               ) : (

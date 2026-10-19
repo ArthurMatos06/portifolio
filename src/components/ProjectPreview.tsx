@@ -31,6 +31,7 @@ export function ProjectPreview({
         src={preview}
         alt={alt || title}
         loading="lazy"
+        decoding="async"
         className="h-44 w-full border-b border-white/10 object-cover"
       />
     )
@@ -40,7 +41,7 @@ export function ProjectPreview({
 
   return (
     <div className="relative h-44 overflow-hidden border-b border-white/10">
-      <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
+      <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/3 px-4 py-2.5">
         <span className="size-2 rounded-full bg-red-400/60" />
         <span className="size-2 rounded-full bg-yellow-400/60" />
         <span className="size-2 rounded-full bg-green-400/60" />
