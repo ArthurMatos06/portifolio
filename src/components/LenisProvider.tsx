@@ -19,7 +19,19 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     }
     frameId = requestAnimationFrame(raf)
 
+    // Pausa o loop quando a aba fica oculta — economiza CPU em background
+    const onVisibility = () => {
+      if (document.hidden && frameId) {
+        cancelAnimationFrame(frameId)
+        frameId = 0
+      } else if (!document.hidden && !frameId) {
+        frameId = requestAnimationFrame(raf)
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
     return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
       cancelAnimationFrame(frameId)
       window.__lenis = undefined
       lenis.destroy()
