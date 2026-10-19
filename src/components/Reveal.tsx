@@ -8,16 +8,16 @@ type RevealProps = {
   className?: string
   delay?: number
   y?: number
-  blur?: boolean
 }
 
-// Revelação ao rolar: fade + slide + blur, executada uma única vez
+// Revelação ao rolar: fade + slide, executada uma única vez.
+// Performance: anima apenas opacity e transform (composição por GPU),
+// sem filter/blur que força repaint a cada frame.
 export function Reveal({
   children,
   className,
   delay = 0,
   y = 28,
-  blur = true,
 }: RevealProps) {
   const reduced = useReducedMotion()
 
@@ -26,8 +26,8 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y, filter: blur ? 'blur(8px)' : 'blur(0px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.7, delay, ease: EASE }}
     >

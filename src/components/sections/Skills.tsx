@@ -12,7 +12,7 @@ function MarqueeRow({ skills, reverse }: { skills: Skill[]; reverse?: boolean })
       {skills.map((s) => (
         <div
           key={s.name}
-          className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/3 px-5 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
         >
           <s.icon className="text-base" aria-hidden="true" />
           {s.name}
@@ -36,10 +36,10 @@ export function Skills() {
 
       {/* Marquee duplo em direções opostas */}
       <div className="relative space-y-4">
-        <Reveal blur={false} y={12}>
+        <Reveal y={12}>
           <MarqueeRow skills={frontendSkills} />
         </Reveal>
-        <Reveal blur={false} y={12} delay={0.08}>
+        <Reveal y={12} delay={0.08}>
           <MarqueeRow skills={[...backendSkills, ...toolSkills]} reverse />
         </Reveal>
       </div>

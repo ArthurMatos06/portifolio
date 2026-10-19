@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { Mail, Send } from 'lucide-react'
 import { FaLinkedin } from 'react-icons/fa'
 import { SiGithub } from 'react-icons/si'
+import emailjs from '@emailjs/browser'
 
 import { Reveal } from '@/components/Reveal'
 import { SectionHeading } from '@/components/SectionHeading'
@@ -12,17 +13,30 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { profile } from '@/data/profile'
 
+// Credenciais do EmailJS — vêm do .env na raiz do projeto
+// (VITE_EMAILJS_SERVICE_ID / VITE_EMAILJS_TEMPLATE_ID / VITE_EMAILJS_PUBLIC_KEY)
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
 export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
-  // Formulário 100% front-end: abre o cliente de e-mail com os dados preenchidos
-  function onSubmit(e: FormEvent) {
+  // Envia o formulário via EmailJS — o sendForm lê os campos (name) direto do <form>
+  function onSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
-    const subject = encodeURIComponent(`Proposta — ${form.name || 'contato'}`)
-    const body = encodeURIComponent(
-      `${form.message}\n\n— ${form.name} (${form.email})`
-    )
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+    setStatus('sending')
+
+    emailjs
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, e.currentTarget, {
+        publicKey: EMAILJS_PUBLIC_KEY,
+      })
+      .then(() => {
+        setStatus('sent')
+        setForm({ name: '', email: '', message: '' })
+      })
+      .catch(() => setStatus('error'))
   }
 
   return (
@@ -97,7 +111,8 @@ export function Contact() {
                       required
                       placeholder="Seu nome"
                       value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      onChange={
+                        (e) => setForm({ ...form, name: e.target.value })}
                     />
                   </div>
                   <div className="flex flex-col gap-2">
@@ -127,13 +142,30 @@ export function Contact() {
                   />
                 </div>
 
-                <Button type="submit" variant="glow" size="lg" className="w-full">
+                <Button
+                  type="submit"
+                  variant="glow"
+                  size="lg"
+                  className="w-full"
+                  disabled={status === 'sending'}
+                >
                   <Send className="size-4" aria-hidden="true" />
-                  Enviar mensagem
+                  {status === 'sending' ? 'Enviando...' : 'Enviar mensagem'}
                 </Button>
 
+                {status === 'sent' && (
+                  <p className="font-mono text-center text-[10px] tracking-[0.2em] text-emerald-400 uppercase">
+                    ✓ mensagem enviada! respondo em até 24h
+                  </p>
+                )}
+                {status === 'error' && (
+                  <p className="font-mono text-center text-[10px] tracking-[0.2em] text-red-400 uppercase">
+                    não consegui enviar — tente novamente
+                  </p>
+                )}
+
                 <p className="font-mono text-center text-[10px] tracking-[0.2em] text-muted-foreground/60 uppercase">
-                  sem back-end — abre seu cliente de e-mail
+                  sem back-end — enviado direto para minha caixa de entrada
                 </p>
               </form>
             </CardContent>

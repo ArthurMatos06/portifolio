@@ -1,5 +1,4 @@
-import type { MouseEvent as ReactMouseEvent } from 'react'
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronDown, Mail } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
@@ -15,11 +14,10 @@ const container = {
 }
 
 const item = {
-  hidden: { opacity: 0, y: 26, filter: 'blur(6px)' },
+  hidden: { opacity: 0, y: 26 },
   show: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: { duration: 0.7, ease: EASE },
   },
 }
@@ -27,38 +25,14 @@ const item = {
 export function Hero() {
   const reduced = useReducedMotion()
 
-  // Spotlight que acompanha o cursor — apenas desktop sem reduced-motion
-  const fine = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches
-  const showSpotlight = fine && !reduced
-  const mx = useMotionValue(-800)
-  const my = useMotionValue(-800)
-  const sx = useSpring(mx, { stiffness: 60, damping: 18 })
-  const sy = useSpring(my, { stiffness: 60, damping: 18 })
-  const spotlight = useMotionTemplate`radial-gradient(620px circle at ${sx}px ${sy}px, rgba(34,211,238,0.1), transparent 65%)`
-
-  function onMove(e: ReactMouseEvent<HTMLElement>) {
-    const rect = e.currentTarget.getBoundingClientRect()
-    mx.set(e.clientX - rect.left)
-    my.set(e.clientY - rect.top)
-  }
-
   return (
     <motion.section
       id="inicio"
-      onMouseMove={showSpotlight ? onMove : undefined}
       variants={container}
       initial={reduced ? false : 'hidden'}
       animate="show"
       className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-14 text-center md:px-8 md:pb-20"
     >
-      {showSpotlight && (
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{ background: spotlight }}
-        />
-      )}
-
       <div className="relative z-10 flex max-w-4xl flex-col items-center">
         <motion.div variants={item}>
           <Badge
