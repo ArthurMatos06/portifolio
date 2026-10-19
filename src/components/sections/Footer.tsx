@@ -35,7 +35,7 @@ export function Footer() {
             aria-label="Enviar e-mail"
             className="text-muted-foreground transition-colors hover:text-primary"
           >
-            <span className="font-mono text-xs">[ email ]</span>
+            <span className="font-mono text-xs">arthurmatospessoal01@gmail.com</span>
           </a>
         </div>
 
