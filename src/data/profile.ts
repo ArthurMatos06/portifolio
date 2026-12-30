@@ -1,3 +1,5 @@
+import avatar from '@/assets/profile/avatar.webp'
+
 // ============================================================
 // DADOS PESSOAIS — edite aqui nome, links e textos
 // ============================================================
@@ -5,30 +7,33 @@ export const profile = {
   name: 'Arthur Matos Nascimento',
   firstName: 'Arthur',
   lastName: 'Matos',
-  tag: '<arthur.matos />',
-  role: 'Full-stack em formação',
+  tag: 'arthur.matos',
+
   // Funções exibidas no efeito de digitação do Hero
   roles: [
-    'Desenvolvedor Front-end',
-    'Criador de interfaces',
-    'React Developer',
-    'Full-stack em formação',
+    'Desenvolvedor Backend',
+    'Desenvolvedor Full Stack',
+    'Desenvolvedor Java',
+    'Desenvolvedor de APIs REST',
   ],
+
   email: 'arthurmatospessoal01@gmail.com',
   github: 'https://github.com/ArthurMatos06',
   linkedin: 'https://www.linkedin.com/in/arthur-matos-nascimento-089b40389/',
-  // Caminho de uma foto opcional (coloque em src/assets e importe);
-  // vazio => monograma "AM" com moldura neon
-  avatar: 'FotoPerfil.jpg',
-  availability: 'Disponível para novos projetos',
-  status: 'sys.online — aceitando oportunidades',
+
+  avatar,
+
+  availability: 'Disponível para oportunidades',
+  status: 'sys.online — buscando oportunidades',
+
   headline:
-    'Crio interfaces modernas, acessíveis e de alta performance — do conceito ao código.',
+    'Desenvolvo aplicações e APIs REST, com foco em backend, arquitetura e soluções escaláveis.',
+
   about: [
-    'Sou desenvolvedor em constante evolução, apaixonado por transformar ideias em interfaces rápidas, acessíveis e com identidade própria. Hoje foco no ecossistema React, mas já transito pelo back-end com Node.js e Python.',
-    'Gosto de pensar em produto: cada pixel, animação e linha de código deve ter um propósito. Este portfólio é um playground onde aplico o que aprendo — design system, animação e performance.',
+    'Sou desenvolvedor em constante evolução, com foco em desenvolvimento Backend. Tenho estudado e desenvolvido aplicações utilizando Java, Spring Boot, Node.js, TypeScript e Python, explorando conceitos como APIs REST, integração com bancos de dados, autenticação e boas práticas de desenvolvimento.',
+    'Também tenho experiência com desenvolvimento Frontend utilizando React e TypeScript. Gosto de entender como as diferentes partes de uma aplicação se conectam, buscando escrever código organizado, seguro e de fácil manutenção.',
   ],
-  highlightLabel: 'destaques',
+
   highlights: [
     { value: 2, suffix: '+', label: 'anos de experiência' },
     { value: 15, suffix: '+', label: 'projetos criados' },
@@ -36,5 +41,3 @@ export const profile = {
     { value: 500, suffix: '+', label: 'commits no GitHub' },
   ],
 }
-
-export type Highlight = (typeof profile.highlights)[number]

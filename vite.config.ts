@@ -1,11 +1,41 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
+
+// Open Graph exige URLs absolutas. As tags og:url / og:image só são emitidas quando
+// VITE_SITE_URL está definida (ex.: VITE_SITE_URL=https://meu-dominio.com) — e o
+// og:image também exige public/og.png. Sem isso são omitidas, em vez de publicar
+// um domínio inválido.
+function openGraphUrls(siteUrl: string | undefined): Plugin {
+  return {
+    name: 'open-graph-urls',
+    transformIndexHtml() {
+      if (!siteUrl) return []
+      const base = siteUrl.replace(/\/+$/, '')
+      const tags = [
+        { tag: 'meta', attrs: { property: 'og:url', content: base }, injectTo: 'head' as const },
+      ]
+      if (existsSync(path.resolve(import.meta.dirname, 'public/og.png'))) {
+        tags.push({
+          tag: 'meta',
+          attrs: { property: 'og:image', content: `${base}/og.png` },
+          injectTo: 'head' as const,
+        })
+      }
+      return tags
+    },
+  }
+}
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    react(),
+    tailwindcss(),
+    openGraphUrls(loadEnv(mode, import.meta.dirname, 'VITE_').VITE_SITE_URL),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
@@ -14,8 +44,9 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
-        // Code-splitting: separa os vendors em chunks menores.
-        // Download em paralelo + cache de longo prazo por biblioteca.
+        // Separa os vendors em chunks estáveis: mudar o código do app não invalida
+        // o cache das bibliotecas. Todos carregam no início (são dependências
+        // estáticas do app); o que é carregado sob demanda usa import() no código.
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)\// },
@@ -36,4 +67,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

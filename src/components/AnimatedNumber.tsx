@@ -10,6 +10,10 @@ type AnimatedNumberProps = {
   className?: string
 }
 
+function formatNumber(n: number, prefix: string, suffix: string) {
+  return `${prefix}${n.toLocaleString('pt-BR')}${suffix}`
+}
+
 // Contador animado — dispara quando entra na tela
 export function AnimatedNumber({
   value,
@@ -21,12 +25,10 @@ export function AnimatedNumber({
   const inView = useInView(ref, { once: true, margin: '-60px' })
   const reduced = useReducedMotion()
 
-  const format = (n: number) => `${prefix}${n.toLocaleString('pt-BR')}${suffix}`
-
   useEffect(() => {
     if (!inView || !ref.current) return
     if (reduced) {
-      ref.current.textContent = format(value)
+      ref.current.textContent = formatNumber(value, prefix, suffix)
       return
     }
 
@@ -34,16 +36,15 @@ export function AnimatedNumber({
       duration: 1.8,
       ease: EASE,
       onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = format(Math.round(v))
+        if (ref.current) ref.current.textContent = formatNumber(Math.round(v), prefix, suffix)
       },
     })
     return () => controls.stop()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, value, reduced])
+  }, [inView, value, prefix, suffix, reduced])
 
   return (
     <span ref={ref} className={className}>
-      {format(0)}
+      {formatNumber(0, prefix, suffix)}
     </span>
   )
 }

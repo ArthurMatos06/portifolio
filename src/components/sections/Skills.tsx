@@ -48,7 +48,7 @@ export function Skills() {
       <div className="mx-auto mt-16 grid max-w-6xl gap-6 px-4 md:grid-cols-3 md:px-8">
         {skillGroups.map((group, i) => (
           <Reveal key={group.label} delay={i * 0.08}>
-            <Card className="h-full backdrop-blur-sm">
+            <Card className="h-full">
               <CardHeader>
                 <CardTitle className="font-mono text-[11px] font-medium tracking-[0.25em] text-primary uppercase">
                   {'//'} {group.label}

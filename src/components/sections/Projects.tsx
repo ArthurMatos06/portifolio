@@ -114,12 +114,14 @@ export function Projects() {
                     </div>
 
                     <div className="mt-3 flex gap-3">
-                      <Button asChild size="sm" variant="glow" className="flex-1">
-                        <a href={p.demo} target="_blank" rel="noreferrer">
-                          Demo
-                          <ExternalLink aria-hidden="true" />
-                        </a>
-                      </Button>
+                      {p.demo && (
+                        <Button asChild size="sm" variant="glow" className="flex-1">
+                          <a href={p.demo} target="_blank" rel="noreferrer">
+                            Demo
+                            <ExternalLink aria-hidden="true" />
+                          </a>
+                        </Button>
+                      )}
                       <Button asChild size="sm" variant="outline" className="flex-1">
                         <a
                           href={p.repo}

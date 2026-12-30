@@ -2,10 +2,10 @@ import { useState, type SubmitEvent } from 'react'
 import { Mail, Send } from 'lucide-react'
 import { FaLinkedin } from 'react-icons/fa'
 import { SiGithub } from 'react-icons/si'
-import emailjs from '@emailjs/browser'
 
 import { Reveal } from '@/components/Reveal'
 import { SectionHeading } from '@/components/SectionHeading'
+import { StatusDot } from '@/components/StatusDot'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -20,23 +20,26 @@ const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
 export function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
-  // Envia o formulário via EmailJS — o sendForm lê os campos (name) direto do <form>
-  function onSubmit(e: SubmitEvent<HTMLFormElement>) {
+  // Envia o formulário via EmailJS — o sendForm lê os campos (name) direto do <form>,
+  // por isso os inputs não precisam ser controlados por estado.
+  async function onSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
+    const form = e.currentTarget
     setStatus('sending')
 
-    emailjs
-      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, e.currentTarget, {
+    try {
+      // Carregado sob demanda: a biblioteca só é necessária quando alguém envia.
+      const { default: emailjs } = await import('@emailjs/browser')
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form, {
         publicKey: EMAILJS_PUBLIC_KEY,
       })
-      .then(() => {
-        setStatus('sent')
-        setForm({ name: '', email: '', message: '' })
-      })
-      .catch(() => setStatus('error'))
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -52,10 +55,7 @@ export function Contact() {
         <div>
           <Reveal>
             <p className="font-mono flex items-center gap-2 text-xs tracking-[0.25em] text-muted-foreground uppercase">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-              </span>
+              <StatusDot />
               {profile.availability}
             </p>
           </Reveal>
@@ -99,7 +99,7 @@ export function Contact() {
         </div>
 
         <Reveal delay={0.12}>
-          <Card className="backdrop-blur-sm">
+          <Card>
             <CardContent className="p-6 md:p-8">
               <form onSubmit={onSubmit} className="flex flex-col gap-5">
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -110,9 +110,6 @@ export function Contact() {
                       name="name"
                       required
                       placeholder="Seu nome"
-                      value={form.name}
-                      onChange={
-                        (e) => setForm({ ...form, name: e.target.value })}
                     />
                   </div>
                   <div className="flex flex-col gap-2">
@@ -123,8 +120,6 @@ export function Contact() {
                       type="email"
                       required
                       placeholder="seu@email.com"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
                     />
                   </div>
                 </div>
@@ -137,8 +132,6 @@ export function Contact() {
                     required
                     rows={5}
                     placeholder="Conte sobre o seu projeto..."
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
                   />
                 </div>
 

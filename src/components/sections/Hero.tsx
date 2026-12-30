@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown, Mail } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { StatusDot } from '@/components/StatusDot'
 import { Typewriter } from '@/components/Typewriter'
 import { profile } from '@/data/profile'
 import { EASE } from '@/lib/anim'
@@ -39,10 +40,7 @@ export function Hero() {
             variant="outline"
             className="max-w-full gap-2 rounded-full border-primary/30 bg-primary/5 py-1.5 px-3 font-mono text-[10px] tracking-[0.14em] text-primary uppercase whitespace-normal shadow-[0_0_24px_rgba(34,211,238,0.15)] sm:px-4 sm:text-[11px] sm:tracking-[0.2em]"
           >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-            </span>
+            <StatusDot />
             {profile.availability}
           </Badge>
         </motion.div>
@@ -65,7 +63,7 @@ export function Hero() {
           variants={item}
           className="font-mono mt-6 flex min-h-8 items-center text-sm text-muted-foreground sm:text-base md:text-xl"
         >
-          <span aria-hidden className="mr-2 font-bold text-primary">&gt;</span>
+          <span aria-hidden className="mr-2 font-semibold text-primary">&gt;</span>
           <Typewriter roles={profile.roles} />
         </motion.p>
 

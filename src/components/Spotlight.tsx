@@ -1,46 +1,56 @@
 import { useEffect, useRef } from 'react'
 
-// Spotlight global de página inteira que acompanha o cursor (desktop).
-// Alto desempenho: a posição é gravada em variáveis CSS via requestAnimationFrame,
-// sem re-render do React e sem computar gradiente a cada frame em JS.
+const RADIUS = 620 // px — raio do halo
+
+// Spotlight global que acompanha o cursor (desktop).
+// Desempenho: o halo é um elemento de tamanho fixo movido apenas com `transform`
+// (tratado pelo compositor). Assim o mouse não repinta uma camada de tela inteira
+// nem invalida os estilos do documento, e não há re-render do React.
+// Sem mouse (touch, reduced-motion) ele fica parado na posição inicial, como antes.
 export function Spotlight() {
-  const raf = useRef(0)
-  const skip = useRef(false)
+  const glow = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)').matches
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!fine || reduced) return
+    const el = glow.current
+    if (!fine || reduced || !el) return
 
-    const root = document.documentElement
+    let frame = 0
+    let x = 0
+    let y = 0
 
-    function update(e: MouseEvent) {
-      if (skip.current) return
-      skip.current = true
-      raf.current = requestAnimationFrame(() => {
-        root.style.setProperty('--spotlight-x', `${e.clientX}px`)
-        root.style.setProperty('--spotlight-y', `${e.clientY}px`)
-        skip.current = false
+    const onMouseMove = (e: MouseEvent) => {
+      x = e.clientX
+      y = e.clientY
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        el.style.transform = `translate3d(${x - RADIUS}px, ${y - RADIUS}px, 0)`
       })
     }
 
-    window.addEventListener('mousemove', update, { passive: true })
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
 
     return () => {
-      window.removeEventListener('mousemove', update)
-      if (raf.current) cancelAnimationFrame(raf.current)
+      window.removeEventListener('mousemove', onMouseMove)
+      cancelAnimationFrame(frame)
     }
   }, [])
 
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-[1]"
-      style={{
-        background:
-          'radial-gradient(620px circle at var(--spotlight-x, 50%) var(--spotlight-y, 35%), rgba(34,211,238,0.1), transparent 65%)',
-        willChange: 'background',
-      }}
-    />
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[1] overflow-hidden">
+      <div
+        ref={glow}
+        className="absolute top-0 left-0 will-change-transform"
+        style={{
+          width: RADIUS * 2,
+          height: RADIUS * 2,
+          // Posição inicial: 50% da largura / 35% da altura da viewport
+          transform: `translate3d(calc(50vw - ${RADIUS}px), calc(35dvh - ${RADIUS}px), 0)`,
+          background: `radial-gradient(${RADIUS}px circle at center, rgba(34,211,238,0.1), transparent 65%)`,
+        }}
+      />
+    </div>
   )
 }

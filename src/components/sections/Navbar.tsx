@@ -4,6 +4,7 @@ import { Menu } from 'lucide-react'
 import { FaLinkedin } from 'react-icons/fa'
 import { SiGithub } from 'react-icons/si'
 
+import { StatusDot } from '@/components/StatusDot'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -53,6 +54,16 @@ function SocialButton({
   )
 }
 
+function BrandTag() {
+  return (
+    <>
+      <span className="text-primary">&lt;</span>
+      {profile.tag}
+      <span className="text-primary"> /&gt;</span>
+    </>
+  )
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false)
 
@@ -75,9 +86,7 @@ export function Navbar() {
           aria-label="Voltar ao início"
           className="font-mono text-sm tracking-tight text-foreground transition-colors hover:text-primary"
         >
-          <span className="text-primary">&lt;</span>
-          {profile.tag.slice(1, -1)}
-          <span className="text-primary"> /&gt;</span>
+          <BrandTag />
         </button>
 
         <nav
@@ -121,9 +130,7 @@ export function Navbar() {
             <SheetContent side="right" className="bg-background/95 backdrop-blur-xl">
               <SheetHeader>
                 <SheetTitle className="font-mono text-sm">
-                  <span className="text-primary">&lt;</span>
-                  {profile.tag.slice(1, -1)}
-                  <span className="text-primary"> /&gt;</span>
+                  <BrandTag />
                 </SheetTitle>
               </SheetHeader>
 
@@ -148,10 +155,7 @@ export function Navbar() {
 
               <div className="mt-auto border-t border-white/5 p-4">
                 <p className="font-mono mb-4 flex max-w-full items-center gap-2 text-[9px] leading-relaxed tracking-[0.12em] text-muted-foreground uppercase break-words sm:text-[10px] sm:tracking-[0.25em]">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-                  </span>
+                  <StatusDot />
                   {profile.status}
                 </p>
                 <div className="flex items-center gap-3">

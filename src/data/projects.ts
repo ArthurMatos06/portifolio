@@ -1,8 +1,13 @@
+import barberFlowPreview from "@/assets/projects/barber-flow.webp";
+import tvFlowPreview from "@/assets/projects/tv-flow.webp";
+
 // ============================================================
 // PROJETOS — edite aqui seus projetos
-// preview: caminho da imagem (ex: import img from '../assets/x.png')
-//          ou '' para gerar um preview placeholder estilizado
-// demo/repo: cole as URLs reais; deixe '#' enquanto não tiver
+// preview: imagem importada de src/assets/projects (WebP, ~960px de largura,
+//          suficiente para o card em telas 2x) ou '' para gerar um
+//          preview placeholder estilizado
+// demo: URL real; omita (ou deixe vazio) enquanto não houver — o botão fica oculto
+// repo: URL real do repositório
 // ============================================================
 export type Project = {
   slug: string;
@@ -11,7 +16,7 @@ export type Project = {
   tech: string[];
   category: "Web App" | "Landing Page" | "Dashboard";
   preview: string;
-  demo: string;
+  demo?: string;
   repo: string;
 };
 
@@ -38,7 +43,7 @@ export const projects: Project[] = [
       "TMDB API",
     ],
     category: "Web App",
-    preview: "TVFlow.png",
+    preview: tvFlowPreview,
     demo: "https://tv-flow-gamma.vercel.app/",
     repo: "https://github.com/ArthurMatos06/TVFLow",
   },
@@ -62,7 +67,7 @@ export const projects: Project[] = [
       "Vitest",
     ],
     category: "Web App",
-    preview: "barberFlow.png",
+    preview: barberFlowPreview,
     demo: "https://barber-flow-nine-delta.vercel.app/",
     repo: "https://github.com/ArthurMatos06/barber-flow",
   },
@@ -82,8 +87,7 @@ export const projects: Project[] = [
     ],
     category: "Landing Page",
     preview: "",
-    demo: "#",
-    repo: "#",
+    repo: "https://github.com/ArthurMatos06/portifolio",
   },
 ];
 
